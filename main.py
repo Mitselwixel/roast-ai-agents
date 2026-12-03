@@ -38,7 +38,9 @@ def self_check(text: str) -> None:
 def main() -> int:
     self_check(ENTRY)
 
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    # Empty env value means "unset": fall back to the default directory
+    # instead of failing in os.makedirs("").
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
 
